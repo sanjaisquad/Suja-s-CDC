@@ -342,7 +342,18 @@ h4 {
   right: 0;
   z-index: var(--z-header);
   padding: var(--spacer-sm) var(--spacer-md);
-  transition: padding var(--duration-normal) var(--ease-out);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.35s ease,
+    padding var(--duration-normal) var(--ease-out);
+  will-change: transform, opacity;
+}
+
+@media (min-width: 900px) {
+  .header.is-hidden-footer {
+    transform: translateY(-120%);
+    opacity: 0;
+    pointer-events: none;
+  }
 }
 
 .header__container {
@@ -448,11 +459,11 @@ h4 {
 .nav-link::after {
   content: '';
   position: absolute;
-  bottom: 4px;
+  bottom: 2px;
   left: 0;
   right: 0;
-  height: 2px;
-  background: var(--color-text);
+  height: 2.5px;
+  background: #000000;
   transform: scaleX(0);
   transform-origin: left;
   transition: transform var(--duration-medium) var(--ease-smooth);
@@ -463,6 +474,11 @@ h4 {
   transform: scaleX(1);
 }
 
+.nav-link.is-active {
+  color: #000000;
+  font-weight: 700;
+}
+
 /* Header Actions - Right */
 .header__actions {
   display: flex;
@@ -471,7 +487,7 @@ h4 {
   flex-shrink: 0;
 }
 
-/* Our Centre button - white pill with border */
+/* Our Centre / Contact button - white pill with border */
 .header__location-btn {
   display: none;
   align-items: center;
@@ -491,6 +507,24 @@ h4 {
   background: var(--color-bg);
   border-color: rgba(19, 50, 43, 0.25);
   transform: scale(1.03);
+}
+
+.header__location-btn.is-active {
+  background: #000000;
+  color: #ffffff;
+  border-color: #000000;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+}
+
+.header__location-btn.is-active svg {
+  fill: #ffffff;
+}
+
+.header__location-btn.is-active:hover {
+  background: #222222;
+  border-color: #222222;
+  color: #ffffff;
 }
 
 .header__location-btn svg {
@@ -2262,6 +2296,62 @@ h4 {
   .footer__shapes {
     opacity: 0.35;
   }
+
+  /*
+   * Mobile flower hierarchy: right-to-left cascade, big → small.
+   * 1. Big 4-petal flower — anchored at bottom-right corner, partially clipped
+   * 2. Smaller 7-petal flower — left of big flower, higher up
+   * 3. Plus sign — towards center, highest position
+   */
+  .footer__shape--flower {
+    bottom: -35px;
+    right: -15px;
+    width: 150px;
+    height: 150px;
+  }
+
+  .footer__shape--flower7 {
+    bottom: 8px;
+    right: 22%;
+    width: 65px;
+    height: 65px;
+  }
+
+  .footer__shape--plus {
+    bottom: 30px;
+    right: 48%;
+    width: 26px;
+    height: 26px;
+  }
+
+  /* Inactive shapes — keep scaled down in case they get re-enabled */
+  .footer__shape--search {
+    bottom: 80px;
+    right: 5%;
+    width: 36px;
+    height: 36px;
+  }
+
+  .footer__shape--square {
+    bottom: 60px;
+    right: 15%;
+    width: 32px;
+    height: 32px;
+  }
+
+  .footer__shape--arrow {
+    bottom: 45px;
+    right: 2%;
+    width: 30px;
+    height: 36px;
+  }
+
+  .footer__shape--oval {
+    bottom: 15px;
+    right: 8%;
+    width: 24px;
+    height: 42px;
+  }
 }
 
 .footer__grid {
@@ -2404,6 +2494,13 @@ h4 {
   color: var(--color-accent);
 }
 
+.footer__legal a.is-active {
+  color: #FFFFFF;
+  font-weight: 700;
+  border-bottom: 2px solid var(--color-accent, #C4D600);
+  padding-bottom: 2px;
+}
+
 .footer__copyright {
   font-size: var(--fs-caption);
   color: rgba(255, 255, 255, 0.55);
@@ -2414,6 +2511,10 @@ h4 {
   font-size: var(--fs-caption);
   color: rgba(255, 255, 255, 0.55);
   text-align: center;
+  margin-top: var(--spacer-sm);
+  padding-top: var(--spacer-xs);
+  position: relative;
+  z-index: 2;
 }
 
 .footer__credit a {
@@ -3554,11 +3655,31 @@ h4 {
   font-size: var(--fs-sm);
   color: var(--color-text-on-dark);
   opacity: 0.85;
-  transition: opacity var(--duration-normal);
+  transition: opacity var(--duration-normal), color var(--duration-normal);
+  position: relative;
+  display: inline-block;
+  width: fit-content;
 }
 
 .footer__nav-link:hover {
   opacity: 1;
+}
+
+.footer__nav-link.is-active {
+  font-weight: 700;
+  color: #FFFFFF;
+  opacity: 1;
+}
+
+.footer__nav-link.is-active::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 100%;
+  height: 2.5px;
+  background: var(--color-accent, #C4D600);
+  border-radius: 2px;
 }
 
 .footer__nav-link--external {
@@ -3822,6 +3943,10 @@ h4 {
   margin-bottom: 3.5rem;
 }
 
+.about-immersion-title .title-line {
+  white-space: nowrap;
+}
+
 .title-slant-i {
   font-style: italic;
   display: inline-block;
@@ -3841,6 +3966,19 @@ h4 {
   width: 0.38em;
   height: 0.65em;
   transform: translateY(0.02em);
+}
+
+/* Mobile: stack "Holistic" on line 1 and "Development" intact on line 2 */
+@media (max-width: 767px) {
+  .about-immersion-title {
+    font-size: clamp(2rem, 8.2vw, 3.2rem);
+    line-height: 1.05;
+    margin-bottom: 2.25rem;
+  }
+
+  .about-immersion-title .title-line {
+    display: block;
+  }
 }
 
 .about-immersion-grid {

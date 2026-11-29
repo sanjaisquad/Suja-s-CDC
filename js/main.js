@@ -7,6 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollReveal();
   initFooterFallAnimation();
   initHeader();
+  initActiveNavLinks();
   initMobileNav();
   initSmoothScroll();
   initContactForm();
@@ -86,14 +87,14 @@ function initFooterFallAnimation() {
 }
 
 /* ══════════════════════════════════════════════════════════
-   HEADER (scroll behavior with smooth transitions)
+   HEADER (scroll behavior with smooth transitions & footer hide)
    ══════════════════════════════════════════════════════════ */
 function initHeader() {
   const header = document.querySelector('.header');
   if (!header) return;
 
+  const footer = document.querySelector('.footer');
   const scrollThreshold = 50;
-  let lastScroll = 0;
   let ticking = false;
 
   function updateHeader() {
@@ -105,7 +106,18 @@ function initHeader() {
       header.classList.remove('is-scrolled');
     }
 
-    lastScroll = scrollY;
+    // Hide navbar when user reaches footer in desktop view (>= 900px)
+    if (footer && window.innerWidth >= 900) {
+      const footerRect = footer.getBoundingClientRect();
+      if (footerRect.top <= window.innerHeight) {
+        header.classList.add('is-hidden-footer');
+      } else {
+        header.classList.remove('is-hidden-footer');
+      }
+    } else {
+      header.classList.remove('is-hidden-footer');
+    }
+
     ticking = false;
   }
 
@@ -116,7 +128,46 @@ function initHeader() {
     }
   }, { passive: true });
 
+  window.addEventListener('resize', () => {
+    if (!ticking) {
+      requestAnimationFrame(updateHeader);
+      ticking = true;
+    }
+  }, { passive: true });
+
   updateHeader();
+}
+
+/* ══════════════════════════════════════════════════════════
+   NAV ACTIVE STATE HIGHLIGHT (Header & Footer)
+   ══════════════════════════════════════════════════════════ */
+function initActiveNavLinks() {
+  let path = window.location.pathname.split('/').pop().toLowerCase();
+  if (!path || path === '') path = 'index.html';
+
+  // Desktop Header Nav Links
+  const navLinks = document.querySelectorAll('.header__nav .nav-link');
+  navLinks.forEach(link => {
+    const href = (link.getAttribute('href') || '').toLowerCase();
+    if (href === path) {
+      link.classList.add('is-active');
+    }
+  });
+
+  // Desktop Header Location/Contact Button
+  const contactBtn = document.querySelector('.header__location-btn');
+  if (contactBtn && path === 'contact.html') {
+    contactBtn.classList.add('is-active');
+  }
+
+  // Footer Nav Links
+  const footerLinks = document.querySelectorAll('.footer__nav .footer__nav-link, .footer__legal a');
+  footerLinks.forEach(link => {
+    const href = (link.getAttribute('href') || '').toLowerCase();
+    if (href === path) {
+      link.classList.add('is-active');
+    }
+  });
 }
 
 /* ══════════════════════════════════════════════════════════
