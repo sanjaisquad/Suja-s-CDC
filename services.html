@@ -16,8 +16,9 @@
 
   <!-- Shared Design Tokens & Styles -->
   <link rel="stylesheet" href="css/tokens.css">
-  <link rel="stylesheet" href="css/styles.css">
-  <link rel="icon" type="image/jpeg" href="assets/logo.jpg">
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="icon" type="image/jpeg" href="assets/global/logo.jpg">
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -72,13 +73,6 @@
       font-family: 'Plus Jakarta Sans', sans-serif;
       overflow-x: hidden;
       margin: 0;
-      padding-bottom: 4.5rem;
-    }
-
-    @media (min-width: 768px) {
-      body {
-        padding-bottom: 0;
-      }
     }
 
     /* Skip Link */
@@ -343,7 +337,7 @@
     <div class="header__container">
       <a href="index.html" class="header__logo" aria-label="Suja's Child Development Centre Home">
         <div class="header__logo-badge">
-          <img src="assets/logo.jpg" alt="" width="44" height="44">
+          <img src="assets/global/logo.jpg" alt="" width="44" height="44">
         </div>
         <div class="header__logo-text">
           <span class="header__logo-name">Suja's</span>
@@ -376,7 +370,7 @@
     <div class="mobile-nav__header">
       <a href="index.html" class="header__logo" aria-label="Suja's Child Development Centre Home">
         <div class="header__logo-badge">
-          <img src="assets/logo.jpg" alt="" width="44" height="44">
+          <img src="assets/global/logo.jpg" alt="" width="44" height="44">
         </div>
         <div class="header__logo-text">
           <span class="header__logo-name">Suja's</span>
@@ -456,52 +450,48 @@
   <main id="main-content">
 
     <!-- =======================================================
-         1. SERVICES HERO SECTION (Untouched Layout & Copy)
+         1. SERVICES HERO SECTION (Inspired by About Hero with Soft Sage Bend & Green Starburst)
     ======================================================== -->
-    <section class="relative overflow-hidden pt-28 pb-20 sm:pt-36 sm:pb-28 lg:pt-44 lg:pb-32">
-      <div class="max-w-[1280px] mx-auto px-5 sm:px-10 relative z-10">
-        <div class="max-w-3xl">
-          <p class="text-[16px] sm:text-[18.5px] font-medium text-forest/80 leading-[1.6] max-w-xl mb-6 sm:mb-8">
+    <section class="services-hero">
+      <div class="services-hero__container">
+        <!-- Left Column: Tagline & Display Title -->
+        <div class="services-hero__left">
+          <p class="services-hero__tagline">
             We are committed to supporting children to achieve balanced development and to reach their full potential.
           </p>
-          <h1
-            class="text-[42px] sm:text-[62px] md:text-[74px] lg:text-[84px] font-extrabold text-forest tracking-[-0.025em] leading-[1.06]">
+          <h1 class="about-hero__title">
             Placing the child at<br />
             the centre of their<br />
             development
           </h1>
         </div>
-      </div>
 
-      <!-- Large Starburst Shape -->
-      <div
-        class="pointer-events-none select-none absolute -right-16 sm:-right-10 lg:right-[4%] top-1/2 -translate-y-1/2 w-60 h-60 sm:w-80 sm:h-80 lg:w-[420px] lg:h-[420px] opacity-95"
-        aria-hidden="true">
-        <svg viewBox="0 0 200 200" fill="#C4D600" class="w-full h-full animate-spin-slow">
-          <polygon
-            points="100,0 115,40 140,10 130,50 175,30 145,65 200,60 155,85 195,115 145,105 165,150 120,120 130,170 100,130 70,170 80,120 35,150 55,105 5,115 45,85 0,60 55,65 25,30 70,50 60,10 85,40" />
-        </svg>
+        <!-- Right Column: Rotating Lime-Green Starburst Shape -->
+        <div class="services-hero__visual">
+          <div class="services-hero__star-graphic" aria-hidden="true">
+            <svg viewBox="0 0 200 200" fill="#C4D600" class="services-hero__star-svg">
+              <polygon
+                points="100,0 115,40 140,10 130,50 175,30 145,65 200,60 155,85 195,115 145,105 165,150 120,120 130,170 100,130 70,170 80,120 35,150 55,105 5,115 45,85 0,60 55,65 25,30 70,50 60,10 85,40" />
+            </svg>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- =======================================================
          2. OUR PEDIATRIC SERVICES DISPLAY TITLE & OVERVIEW
     ======================================================== -->
-    <section class="pt-6 pb-8 sm:pt-10 sm:pb-12 text-center">
-      <div class="max-w-[1280px] mx-auto px-5 sm:px-10">
-        <h2 class="page-hero__title page-hero__title--centered text-center"
-          style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(3rem, 10vw, 7rem); font-weight: 800; line-height: 0.95; letter-spacing: -0.03em; color: var(--color-forest); text-align: center;">
-          <span style="display: block;">Our Paediatric</span>
-          <span style="display: block;">Services</span>
-        </h2>
-      </div>
-    </section>
+    <section class="services-overview-section">
+      <div class="services-overview-container">
+        <div class="services-overview-title-wrap">
+          <h2 class="services-overview-title">
+            <span class="title-line"><em>O</em>ur Paediatric</span>
+            <span class="title-line">Services</span>
+          </h2>
+        </div>
 
-    <section class="pb-14 sm:pb-20">
-      <div class="max-w-[1280px] mx-auto px-5 sm:px-10">
-        <p
-          class="reveal text-[20px] sm:text-[26px] lg:text-[30px] font-semibold text-forest/90 leading-[1.42] max-w-3xl">
-          Comprehensive occupational therapy, speech therapy, sensory integration, and child development support
+        <p class="services-overview-lead reveal">
+          Comprehensive occupational therapy, sensory integration, and child development support
           programs.
         </p>
       </div>
@@ -1038,7 +1028,7 @@
         <div class="footer__brand">
           <a href="index.html" class="footer__brand-link" aria-label="Suja's Child Development Centre Home">
             <div class="footer__logo-badge">
-              <img src="assets/logo.jpg" alt="Suja's Child Development Centre Logo" width="48" height="48">
+              <img src="assets/global/logo.jpg" alt="Suja's Child Development Centre Logo" width="48" height="48">
             </div>
             <div class="footer__brand-text">
               <span class="footer__brand-name">Suja's</span>

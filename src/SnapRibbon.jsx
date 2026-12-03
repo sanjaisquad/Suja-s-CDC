@@ -165,15 +165,19 @@ export function SnapRibbon({
   const [isDragging, setIsDragging] = useState(false);
   const [isAnimating, setIsAnimating] = useState(true);
   const [isHovered, setIsHovered] = useState(false);
-  const [isPaused, setIsPaused] = useState(false);
+  const [isLongPressPaused, setIsLongPressPaused] = useState(false);
   const [progress, setProgress] = useState(0); // 0% to 100%
 
   const containerRef = useRef(null);
+  const isPointerDownRef = useRef(false);
   const dragStartX = useRef(0);
+  const dragStartY = useRef(0);
   const lastDragX = useRef(0);
   const lastDragTime = useRef(0);
   const dragVelocity = useRef(0);
   const touchDistanceRef = useRef(0);
+  const longPressTimerRef = useRef(null);
+  const wasLongPressRef = useRef(false);
 
   const startTimeRef = useRef(Date.now());
   const elapsedOffsetRef = useRef(0);
@@ -275,19 +279,29 @@ export function SnapRibbon({
     setProgress(0);
   }, []);
 
+  // Clean up long-press timer on unmount
+  useEffect(() => {
+    return () => {
+      if (longPressTimerRef.current) {
+        clearTimeout(longPressTimerRef.current);
+        longPressTimerRef.current = null;
+      }
+    };
+  }, []);
+
   // Continuous auto-advancing conveyor belt timer loop
-  // On desktop: pauses when hovered, paused, or dragging
-  // On mobile: ignores isHovered so simulated touch hover never blocks resuming!
+  // Desktop: pauses ONLY when hovered over carousel/cards (or actively dragging)
+  // Mobile/Touch: pauses ONLY during active long-press (>= 380ms hold) or active swipe drag, resumes on release
   useEffect(() => {
     const activeHover = !isMobile && isHovered;
-    const shouldPause = !autoPlay || isPaused || activeHover || isDragging;
+    const shouldPause = !autoPlay || isLongPressPaused || activeHover || isDragging;
 
     if (shouldPause) {
       if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current);
       return;
     }
 
-    // Resume from where it paused
+    // Resume from where it paused without resetting elapsedOffsetRef
     startTimeRef.current = Date.now() - elapsedOffsetRef.current;
 
     const tick = () => {
@@ -319,39 +333,78 @@ export function SnapRibbon({
     return () => {
       if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current);
     };
-  }, [autoPlay, isPaused, isHovered, isDragging, isMobile, reviewDurationMs, engine, fireTrigger]);
+  }, [autoPlay, isLongPressPaused, isHovered, isDragging, isMobile, reviewDurationMs, engine, fireTrigger]);
 
-  // Drag-to-Scroll & Touch Handlers
+  const clearLongPress = useCallback(() => {
+    if (longPressTimerRef.current) {
+      clearTimeout(longPressTimerRef.current);
+      longPressTimerRef.current = null;
+    }
+    setIsLongPressPaused(false);
+  }, []);
+
+  // Drag-to-Scroll & Touch Handlers (Long-Press Pause / Release Resume; quick taps never pause)
   const handlePointerDown = (e) => {
     if (!dragToScroll) return;
-    setIsDragging(true);
-    setIsAnimating(false);
+    const isTouch = e.type === 'touchstart' || e.nativeEvent?.pointerType === 'touch';
+
+    isPointerDownRef.current = true;
     touchDistanceRef.current = 0;
+    wasLongPressRef.current = false;
 
     const clientX = e.clientX ?? (e.touches && e.touches[0] ? e.touches[0].clientX : 0);
+    const clientY = e.clientY ?? (e.touches && e.touches[0] ? e.touches[0].clientY : 0);
     dragStartX.current = clientX;
+    dragStartY.current = clientY;
     lastDragX.current = clientX;
     lastDragTime.current = Date.now();
     dragVelocity.current = 0;
+
+    if (isTouch) {
+      if (longPressTimerRef.current) clearTimeout(longPressTimerRef.current);
+      longPressTimerRef.current = setTimeout(() => {
+        wasLongPressRef.current = true;
+        setIsLongPressPaused(true);
+      }, 380);
+    }
   };
 
   const handlePointerMove = (e) => {
-    if (!isDragging) return;
+    if (!isPointerDownRef.current) return;
     const clientX = e.clientX ?? (e.touches && e.touches[0] ? e.touches[0].clientX : 0);
+    const clientY = e.clientY ?? (e.touches && e.touches[0] ? e.touches[0].clientY : 0);
     const deltaX = clientX - dragStartX.current;
+    const deltaY = clientY - dragStartY.current;
     touchDistanceRef.current = Math.abs(deltaX);
 
-    const now = Date.now();
-    const dt = now - lastDragTime.current;
-    if (dt > 0) {
-      dragVelocity.current = (clientX - lastDragX.current) / dt;
+    // If user starts swiping or scrolling vertically, cancel pending/active long-press immediately
+    if (Math.abs(deltaX) > 10 || Math.abs(deltaY) > 10) {
+      clearLongPress();
     }
-    lastDragX.current = clientX;
-    lastDragTime.current = now;
-    setDragOffset(deltaX);
+
+    // Only enter dragging state once horizontal movement exceeds 6px (so quick taps never pause timer)
+    if (!isDragging && Math.abs(deltaX) > 6) {
+      setIsDragging(true);
+      setIsAnimating(false);
+    }
+
+    if (isDragging || Math.abs(deltaX) > 6) {
+      const now = Date.now();
+      const dt = now - lastDragTime.current;
+      if (dt > 0) {
+        dragVelocity.current = (clientX - lastDragX.current) / dt;
+      }
+      lastDragX.current = clientX;
+      lastDragTime.current = now;
+      setDragOffset(deltaX);
+    }
   };
 
   const handlePointerUp = () => {
+    clearLongPress();
+    if (!isPointerDownRef.current) return;
+    isPointerDownRef.current = false;
+
     if (!isDragging) return;
     setIsDragging(false);
     setIsAnimating(true);
@@ -421,12 +474,24 @@ export function SnapRibbon({
       {/* Infinite Loop Conveyor Belt Track Container */}
       <div
         className="snap-ribbon-touch-area"
+        onMouseEnter={(e) => {
+          if (!isMobile && e.nativeEvent?.pointerType !== 'touch') {
+            setIsHovered(true);
+          }
+        }}
+        onMouseLeave={() => {
+          if (!isMobile) {
+            setIsHovered(false);
+          }
+          handlePointerUp();
+        }}
         onMouseDown={handlePointerDown}
         onMouseMove={handlePointerMove}
         onMouseUp={handlePointerUp}
         onTouchStart={handlePointerDown}
         onTouchMove={handlePointerMove}
         onTouchEnd={handlePointerUp}
+        onTouchCancel={handlePointerUp}
         style={{
           width: '100%',
           overflow: 'visible',
@@ -480,26 +545,18 @@ export function SnapRibbon({
                   }
                 }}
                 onClick={() => {
-                  if (touchDistanceRef.current > 10) return; // Ignore drag/swipe clicks
-                  if (isActive) {
-                    // Clicking or tapping the active center pop-up card toggles pause / resume
-                    setIsHovered(false); // Clear simulated hover on touch devices
-                    setIsPaused(prev => !prev);
-                  } else {
-                    // Clicking any side card centers it, unpauses, and restarts timeline
+                  if (touchDistanceRef.current > 10 || wasLongPressRef.current) {
+                    wasLongPressRef.current = false;
+                    return; // Ignore drag/swipe or long-press release clicks
+                  }
+                  // Clicking a side card centers it without pausing the timer; clicking active card does nothing
+                  if (!isActive) {
                     setIsAnimating(true);
                     setVirtualIndex(i);
-                    setIsHovered(false);
-                    setIsPaused(false);
                     resetTimer();
                   }
                 }}
                 className="snap-ribbon-card"
-                title={
-                  isActive
-                    ? (isPaused ? "Paused • Click to resume auto-scroll" : "Hover or click to pause")
-                    : "Click to view review"
-                }
                 style={{
                   flexShrink: 0,
                   width: `${cardWidth}px`,
@@ -519,7 +576,7 @@ export function SnapRibbon({
                     : 'none',
                   cursor: 'pointer',
                   boxSizing: 'border-box',
-                  border: isActive && (isPaused || (!isMobile && isHovered))
+                  border: isActive && (isLongPressPaused || (!isMobile && isHovered))
                     ? '1.5px solid rgba(17, 24, 39, 0.2)'
                     : '1px solid rgba(0, 0, 0, 0.03)',
                   zIndex: isActive ? 10 : 5 - Math.min(4, distance),
@@ -592,7 +649,7 @@ export function SnapRibbon({
         </div>
       </div>
 
-      {/* Loading Time Life of a Review - Black Progress Bar */}
+      {/* Loading Time Life of a Review - Black Progress Bar (Desktop & Mobile) */}
       <div
         style={{
           display: 'flex',
@@ -603,7 +660,7 @@ export function SnapRibbon({
         }}
       >
         <div
-          title={(isPaused || (!isMobile && isHovered)) ? "Timeline Paused" : `Review ${actualIndex + 1} of ${N}`}
+          title={(isLongPressPaused || (!isMobile && isHovered)) ? "Timeline Paused" : `Review ${actualIndex + 1} of ${N}`}
           style={{
             width: isMobile ? '130px' : '160px',
             height: '3.5px',
@@ -618,30 +675,13 @@ export function SnapRibbon({
             style={{
               height: '100%',
               width: `${progress}%`,
-              backgroundColor: '#111827', // Black color
+              backgroundColor: '#111827',
               borderRadius: '999px',
-              opacity: (isPaused || (!isMobile && isHovered)) ? 0.6 : 1,
+              opacity: (isLongPressPaused || (!isMobile && isHovered)) ? 0.6 : 1,
               transition: isDragging || progress === 0 ? 'none' : 'width 0.05s linear'
             }}
           />
         </div>
-
-        {/* Status text: ONLY displayed on mobile view, completely hidden on desktop */}
-        {isMobile && (
-          <div
-            style={{
-              fontSize: '0.68rem',
-              fontWeight: 600,
-              letterSpacing: '0.08em',
-              textTransform: 'uppercase',
-              color: '#9CA3AF',
-              marginTop: '6px',
-              textAlign: 'center'
-            }}
-          >
-            <span>{isPaused ? 'Paused • Tap card to resume' : 'Swipe to explore • Tap card to pause'}</span>
-          </div>
-        )}
       </div>
     </div>
   );

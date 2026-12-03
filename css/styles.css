@@ -18,6 +18,7 @@ html {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
 }
 
 body {
@@ -597,7 +598,7 @@ h4 {
 .mobile-nav {
   position: fixed;
   inset: 0;
-  z-index: 9999;
+  z-index: var(--z-mobile-nav);
   background-color: #FAF9F6;
   opacity: 0;
   visibility: hidden;
@@ -2199,7 +2200,7 @@ h4 {
 
 @media (max-width: 1023px) {
   .footer {
-    padding-bottom: calc(var(--spacer-xl) + 80px);
+    padding-bottom: var(--spacer-xl);
   }
 }
 
@@ -2298,30 +2299,30 @@ h4 {
   }
 
   /*
-   * Mobile flower hierarchy: right-to-left cascade, big → small.
-   * 1. Big 4-petal flower — anchored at bottom-right corner, partially clipped
-   * 2. Smaller 7-petal flower — left of big flower, higher up
-   * 3. Plus sign — towards center, highest position
+   * Mobile flower hierarchy: right-to-left cascade, big → small, zero overlap.
+   * 1. Big 4-petal flower — anchored at bottom-right corner
+   * 2. Smaller 7-petal flower — clearly to the left of big flower
+   * 3. Plus sign — towards center, smallest
    */
   .footer__shape--flower {
-    bottom: -35px;
-    right: -15px;
-    width: 150px;
-    height: 150px;
+    bottom: -26px;
+    right: -10px;
+    width: 120px;
+    height: 120px;
   }
 
   .footer__shape--flower7 {
     bottom: 8px;
-    right: 22%;
-    width: 65px;
-    height: 65px;
+    right: 124px;
+    width: 52px;
+    height: 52px;
   }
 
   .footer__shape--plus {
-    bottom: 30px;
-    right: 48%;
-    width: 26px;
-    height: 26px;
+    bottom: 14px;
+    right: 194px;
+    width: 24px;
+    height: 24px;
   }
 
   /* Inactive shapes — keep scaled down in case they get re-enabled */
@@ -4013,6 +4014,202 @@ h4 {
   color: rgba(23, 43, 35, 0.85);
 }
 
+/* ══════════════════════════════════════════════════════════
+   SERVICES PAGE HERO & OVERVIEW (Aligned with About Page)
+   ══════════════════════════════════════════════════════════ */
+.services-hero {
+  background-color: #E8F2DF;
+  border-bottom-left-radius: 44px;
+  border-bottom-right-radius: 44px;
+  padding-top: 155px;
+  padding-bottom: 95px;
+  position: relative;
+  overflow: hidden;
+}
+
+.services-hero__container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--container-gap);
+  display: grid;
+  grid-template-columns: 1.2fr 0.9fr;
+  align-items: center;
+  gap: 2.5rem;
+  position: relative;
+  min-height: 480px;
+}
+
+.services-hero__left {
+  position: relative;
+  z-index: 5;
+  max-width: 680px;
+}
+
+.services-hero__tagline {
+  font-family: var(--font-primary, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(1.05rem, 1.35vw, 1.25rem);
+  font-weight: 500;
+  color: var(--color-forest, #13322B);
+  margin-bottom: 1.75rem;
+  line-height: 1.48;
+  max-width: 500px;
+}
+
+.services-hero__title {
+  font-family: var(--font-primary, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(2.65rem, 5.2vw, 4.4rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--color-forest, #13322B);
+  margin: 0;
+}
+
+.services-hero__visual {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.services-hero__star-graphic {
+  position: absolute;
+  top: 50%;
+  right: 15px;
+  transform: translateY(-50%);
+  width: clamp(360px, 40vw, 520px);
+  height: clamp(360px, 40vw, 520px);
+  z-index: 1;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.services-hero__star-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transform-origin: 50% 50%;
+  animation: spinVerySlow 42s linear infinite;
+  filter: drop-shadow(0 18px 40px rgba(196, 214, 0, 0.22));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .services-hero__star-svg {
+    animation: none;
+  }
+}
+
+@media (max-width: 991px) {
+  .services-hero {
+    padding-top: 130px;
+    padding-bottom: 70px;
+    border-bottom-left-radius: 32px;
+    border-bottom-right-radius: 32px;
+  }
+
+  .services-hero__container {
+    display: block;
+    position: relative;
+    min-height: 440px;
+  }
+
+  .services-hero__left {
+    position: relative;
+    z-index: 10;
+    max-width: 100%;
+    text-align: left;
+    pointer-events: auto;
+  }
+
+  .services-hero__title {
+    font-size: clamp(2.5rem, 9.5vw, 4rem);
+    line-height: 1.05;
+  }
+
+  .services-hero__tagline {
+    font-size: 1.05rem;
+    margin-bottom: 1.25rem;
+    max-width: 90%;
+  }
+
+  .services-hero__visual {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+    display: block;
+  }
+
+  .services-hero__star-graphic {
+    top: 50%;
+    right: -12%;
+    transform: translateY(-50%);
+    width: clamp(280px, 70vw, 420px);
+    height: clamp(280px, 70vw, 420px);
+    opacity: 0.25;
+  }
+}
+
+.services-overview-section {
+  padding: 90px 0 40px;
+  background-color: var(--color-bg, #F7F5EE);
+  position: relative;
+  overflow: hidden;
+}
+
+.services-overview-section .services-overview-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--container-gap);
+}
+
+.services-overview-title {
+  font-family: var(--font-primary, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(3.2rem, 10vw, 7.5rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  color: var(--color-forest, #13322B);
+  margin-bottom: 2.5rem;
+  text-align: center;
+}
+
+.services-overview-title .title-line {
+  display: block;
+}
+
+.services-overview-lead {
+  font-size: clamp(1.15rem, 2vw, 1.55rem);
+  font-weight: 600;
+  line-height: 1.48;
+  color: rgba(23, 43, 35, 0.88);
+  max-width: 720px;
+  margin: 0;
+}
+
+@media (max-width: 767px) {
+  .services-overview-section {
+    padding: 64px 0 32px;
+  }
+
+  .services-overview-title {
+    font-size: clamp(2.25rem, 9vw, 3.4rem);
+    line-height: 1.05;
+    margin-bottom: 1.75rem;
+  }
+}
+
 /* 3 Organic Shapes Cluster */
 .about-shapes-cluster {
   position: relative;
@@ -4300,7 +4497,7 @@ h4 {
   background: #ffffff;
   padding: 0.85rem 1.25rem;
   border-radius: 16px;
-  color: var(--color-forest);
+  color: var(--color-forest, #13322B);
   text-decoration: none;
   font-size: 0.95rem;
   font-weight: 600;
@@ -4309,9 +4506,12 @@ h4 {
   transition: all 0.25s ease;
 }
 
-.approach-doc-item:hover {
-  background: var(--color-forest);
+.approach-doc-item:hover,
+.approach-doc-item:focus-visible,
+.approach-doc-item:active {
+  background: var(--color-forest, #13322B);
   color: #ffffff;
+  border-color: var(--color-forest, #13322B);
   transform: translateX(4px);
 }
 

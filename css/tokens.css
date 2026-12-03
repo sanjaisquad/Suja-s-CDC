@@ -10,6 +10,7 @@
 
   /* Core Ecolevision Colors (EXACT) */
   --color-gable:      #162A24;  /* Deep forest charcoal - primary text */
+  --color-forest:     #13322B;  /* Deep forest green - about/approach accents */
   --color-ecru:       #F7F5EE;  /* Warm cream - main background */
   --color-white:      #FFFFFF;
   --color-black:      #000000;
@@ -119,17 +120,27 @@
   --fw-bold:    700;
   --fw-extra:   800;
 
-  /* Font Sizes (Ecolevision scale) */
+  /* Font Sizes (mobile-first, fluid scale) */
   --fs-caption: 0.875rem;  /* 14px */
   --fs-xs:      1rem;      /* 16px */
-  --fs-sm:      1.125rem;  /* 18px */
-  --fs-base:    1.25rem;   /* 20px */
-  --fs-md:      1.375rem;  /* 22px */
-  --fs-lg:      1.5rem;    /* 24px */
-  --fs-xl:      1.925rem;  /* 30.8px */
-  --fs-2xl:     2.64rem;   /* 42.2px */
-  --fs-3xl:     5.1rem;    /* 81.5px */
-  --fs-display: clamp(3rem, 8vw + 1rem, 12rem);  /* Oversized hero */
+  --fs-sm:      1.0625rem; /* 17px on small screens */
+  --fs-base:    1.125rem;  /* 18px mobile body */
+  --fs-md:      1.25rem;
+  --fs-lg:      1.375rem;
+  --fs-xl:      clamp(1.35rem, 4vw, 1.925rem);
+  --fs-2xl:     clamp(1.75rem, 5.5vw, 2.64rem);
+  --fs-3xl:     clamp(2.15rem, 10vw, 5.1rem);
+  --fs-display: clamp(2.35rem, 8vw + 1rem, 12rem);
+
+  /* Breakpoints (documentation + JS parity; media queries still use literals) */
+  --bp-xs: 360px;
+  --bp-sm: 430px;
+  --bp-md: 768px;
+  --bp-lg: 1024px;
+  --bp-xl: 1280px;
+  --bp-2xl: 1440px;
+
+  --touch-min: 44px;
 
   /* Line Heights */
   --lh-none:    1;
@@ -150,9 +161,11 @@
   --z-base:     1;
   --z-hero:     50;
   --z-dropdown: 100;
-  --z-header:   200;
-  --z-modal:    300;
-  --z-loader:   500;
+  --z-header:     200;
+  --z-modal:      300;
+  --z-mobile-nav: 400;
+  --z-toast:      450;
+  --z-loader:     500;
 
   /* ══════════════════════════════════════════════════════════
      MOTION (Ecolevision-style)
@@ -176,6 +189,10 @@
   :root {
     --container-gap: 2.5rem;
     --grid-gap: 2.5rem;
+    --fs-sm: 1.125rem;
+    --fs-base: 1.25rem;
+    --fs-md: 1.375rem;
+    --fs-lg: 1.5rem;
   }
 }
 

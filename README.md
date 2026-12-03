@@ -1,106 +1,130 @@
 # Suja's Child Development Centre — Official Website
 
-Responsive, modern, and compassionate static website for **Suja's Child Development Centre (SCDC)**, Perumbakkam, Chennai, led by **Dr. J. Jansirani, B.O.T.**
+Responsive, mobile-first static website for **Suja's Child Development Centre (SCDC)**, Perumbakkam, Chennai, led by **Dr. J. Jansirani, B.O.T., M.Sc. (Psychology)**.
 
-Built following the design principles of **Ecolevision School** (`ecolevision.com`) — incorporating fluid responsive grids, generous rounded surfaces (`28px` / `9999px`), bold high-contrast typography, playful multi-accent color palette, subtle organic floating shapes, rotated card layouts, and zero-backend consultation redirection via WhatsApp & Email.
+Built with pure HTML5, modular CSS, and vanilla JavaScript (plus a Three.js/Exode snap-ribbon review widget) following an **Ecolevision-inspired** aesthetic — generous rounded surfaces, bold geometric typography (`Plus Jakarta Sans`), playful multi-accent palette, interactive conveyor-belt galleries, and zero-backend consultation redirection via WhatsApp & Email.
 
 ---
 
 ## 🎨 Design System & Palette
 
-- **Primary Brand / CTA:** Sky Blue (`#0095DA`)
-- **Secondary Accent:** Vibrant Magenta (`#E91E8C`)
-- **Growth Accent:** Leaf Green (`#5E9E2A`)
-- **Warmth Accent:** Warm Gold (`#E08E00`)
-- **Surfaces:** Crisp White (`#FFFFFF`) & Warm Cream (`#FAF8F3`)
-- **Pastel Tints:** `--surface-sky` (`#EBF7FD`), `--surface-rose` (`#FFF0F7`), `--surface-mint` (`#EEF8E6`), `--surface-honey` (`#FFF7E6`)
-- **Text & Ink:** Deep Navy-Slate (`#0F2942`) and Secondary Muted (`#4A5D73`)
+Defined in [css/tokens.css](css/tokens.css):
+
+- **Primary Text / Deep Forest:** `--color-gable` (`#162A24`) & `--color-forest` (`#13322B`)
+- **Main Background (Warm Cream):** `--color-bg` / `--color-ecru` (`#F7F5EE`)
+- **Primary Accent (Sky Blue):** `--color-primary` (`#1FA2F3`) / Light (`#D0E5F4`)
+- **Electric Lime Accent:** `--color-accent` (`#B8E619`) / Light (`#DEF2AC`)
+- **Secondary Accents:** Magenta (`#E91E8C`), Leaf Green (`#5E9E2A`), Tangerine (`#FFA06A`)
 - **Font Stack:** `'Plus Jakarta Sans', system-ui, sans-serif`
+
+---
+
+## 📄 Pages
+
+| File | Purpose |
+| :--- | :--- |
+| `index.html` | Home page: hero, Living Therapy card, Home conveyor belt, stats, Snap-Ribbon Google reviews |
+| `about.html` | Soft sky-blue curved hero, Holistic Development, Our Approach (with Clinical Therapy Domains), Early Intervention benefits |
+| `services.html` | Soft sage curved hero, Our Paediatric Services overview, and detailed therapy pillars |
+| `early-intervention.html` | Dedicated Early Intervention & Neuro-Developmental Therapy page (0–6 years) |
+| `gallery.html` | Hero mosaic, interactive category filters, two infinite conveyor-belt streams, and video spotlight |
+| `contact.html` | Zero-backend WhatsApp & Email consultation form, centre gallery, and Google Maps embed |
+| `privacy-policy.html` | Privacy Policy |
+| `terms-of-use.html` | Terms of Use |
 
 ---
 
 ## 🚀 Key Features
 
-1. **Sticky Top Navbar & Mobile Action Bar:**
-   - Desktop: Blurred floating glass header with logo, active link indicators, Contact Us outline button, and solid Book Consultation button.
-   - Mobile: Fullscreen curtain menu (`clip-path` animation) + 4-tab sticky bottom action bar (Book, WhatsApp, Call, Locate).
+1. **Smart Desktop Navbar & Mobile Curtain Menu:**
+   - Desktop: Floating pill header with active page black underline (`is-active`), right-side **Contact** pill button, and automatic hide-on-scroll when reaching the footer.
+   - Mobile: Fullscreen `clip-path` curtain navigation drawer (`#mobileNav`) with accessible focus management and touch-friendly targets.
 
-2. **Ecolevision-Style Hero Section:**
-   - Oversized headline with multi-hue brand highlights.
-   - Doctor credentials eyebrow badge.
-   - 3 Playful angled cards (`rotate(-3.5deg)`, `rotate(2deg)`, `rotate(-2deg)`) with interactive hover spring physics (`cubic-bezier(0.34, 1.56, 0.61, 1.41)`).
+2. **Dynamic Conveyor-Belt Marquees:**
+   - Home marquee (`assets/pages/home/marquee/`) and Gallery Streams 01 & 02 (`assets/pages/gallery/stream-01/`, `assets/pages/gallery/stream-02/`) automatically sync with `assets/manifest.json` via `initDynamicConveyors()` in `js/main.js`.
 
-3. **Alternating 2-Column Core Service Sections:**
-   - **Section A:** Occupational Therapy & Sensory Integration
-   - **Section B:** Speech & Language Therapy
-   - **Section C:** Early Intervention & Neuro Developmental Therapy (0–6 years)
-   - **Section D:** Behavioural Modification & Special Education
+3. **Zero-Backend WhatsApp & Email Consultation Engine:**
+   - Client-side validation for name, 10-digit phone number, email (when sending via email), and message.
+   - **WhatsApp:** Auto-formats enquiry details into a `wa.me/918682870313` link.
+   - **Email:** Compiles subject and body into a pre-filled `mailto:sujascdc0313@gmail.com` link.
 
-4. **Complete Care Overview (3-Column Grid):**
-   - Specialized Therapies & Services (10 items)
-   - Conditions We Support (10 items)
-   - Signs to Reach Us (8 items)
-
-5. **Official Centre Board Showcase:**
-   - Authentic clinic board with interactive lightbox modal zoom.
-
-6. **Zero-Backend WhatsApp & Email Consultation Engine:**
-   - Client-side validation for required fields.
-   - **WhatsApp (`#25D366`):** Auto-compiles patient name, contact, and child requirements into formatted WhatsApp text and opens `wa.me/918682870313`.
-   - **Email (`#0F2942`):** Compiles subject and plain-text body into a pre-filled `mailto:sujascdc0313@gmail.com` link.
-
-7. **Embedded Location & Google Maps:**
-   - Responsive Google Map embed centered on Radha Nagar, Perumbakkam, Chennai - 600100 + direct "Open in Google Maps" link.
-
-8. **Multi-Column Footer:**
-   - Complete contact, timing, clinic credentials, quick links, therapies, and copyright notice.
+4. **Consistent Footer & Mobile Alignment:**
+   - Boldly highlights the active page in the footer navigation, displays scaled decorative shapes on mobile, and centers the `Built by Beyaincorp.com` credit below the copyright bar.
 
 ---
 
-## 📁 Project Structure
+## 📁 Project & Asset Structure
 
 ```text
 Suja's Child Dev Center/
-├── index.html               # Main single-page static application
-├── README.md                # Documentation and hosting guide
+├── index.html
+├── about.html
+├── services.html
+├── early-intervention.html
+├── gallery.html
+├── contact.html
+├── privacy-policy.html
+├── terms-of-use.html
+├── server.js                      # Zero-dependency local static server (port 3000)
+├── vercel.json                    # Vercel clean URLs config
+├── package.json                   # Scripts: start, dev, sync:assets, check:assets, build
 ├── css/
-│   ├── tokens.css           # CSS custom properties, colors, radii, motion easing
-│   └── styles.css           # Full semantic stylesheet and responsive media queries
+│   ├── tokens.css                 # Design tokens (colors, spacing, radii, z-index, motion)
+│   ├── styles.css                 # Core component & page styles
+│   ├── responsive.css             # Mobile-first overrides & breakpoint refinements
+│   └── pages/
+│       └── home.css               # Home-specific layout styles
 ├── js/
-│   └── main.js              # Scroll reveal, mobile nav, smooth scroll, form compilers
+│   ├── main.js                    # Header, active nav, fallbacks, dynamic conveyors, forms, lightbox
+│   └── snap-ribbon.bundle.js      # Interactive 3D Google reviews ribbon
+├── scripts/
+│   ├── sync-assets.js             # Scans assets/ and updates assets/manifest.json
+│   ├── check-assets.js            # Verifies all local media references across all HTML files
+│   ├── reorganize-assets.js       # Asset folder migration helper
+│   └── patch-html-paths.js        # HTML asset path migration helper
 └── assets/
-    ├── logo.jpg             # High-res official centre logo
-    ├── logo-tagline.jpg     # Logo with 4 therapy circle icons & tagline
-    ├── brochure-banner.jpg  # Official clinic banner / board
-    ├── hero-sensory.svg     # Hero sensory play illustration
-    ├── hero-care.svg        # Hero doctor & care philosophy illustration
-    ├── hero-speech.svg      # Hero speech & language illustration
-    ├── therapy-ot.svg       # Occupational Therapy & Sensory gym SVG
-    ├── therapy-speech.svg   # Speech & Language therapy SVG
-    ├── therapy-ei.svg       # Early Intervention milestone SVG
-    └── therapy-se.svg       # Behavioural & Special Education SVG
+    ├── manifest.json              # Auto-generated media index for conveyor belts
+    ├── global/                    # Shared logos, Google badge, brochure banner, SVG library
+    └── pages/
+        ├── home/                  # hero/, living-therapy/, marquee/, reviews/, videos/
+        ├── about/                 # hero/, approach/, benefits/
+        ├── services/              # hero/, pillars/
+        ├── gallery/               # hero/, stream-01/, stream-02/, videos/
+        ├── contact/               # gallery/
+        └── early-intervention/    # hero/
 ```
 
 ---
 
-## 🌐 How to Host on GitHub Pages
+## 🖼️ Drop-In Image & Conveyor-Belt Workflow
 
-1. Initialize git (if not already done) and push to your GitHub repository:
-   ```bash
-echo "# Suja-s-CDC" >> README.md
-git init
-git add README.md
-git commit -m "first commit"
-git branch -M main
-git remote add origin https://github.com/sanjaisquad/Suja-s-CDC.git
-git push -u origin main
-   ```
+- **Replace an existing image (zero code changes):** Overwrite the file inside its dedicated folder keeping the exact same filename (for example, `assets/pages/about/approach/founder-portrait.jpg` or `assets/pages/home/marquee/marquee-01.svg`).
+- **Add new images to a conveyor belt:** Drop new image files into `assets/pages/home/marquee/`, `assets/pages/gallery/stream-01/`, or `assets/pages/gallery/stream-02/`, then run:
+  ```bash
+  node scripts/sync-assets.js
+  node scripts/check-assets.js
+  ```
+  This updates `assets/manifest.json` so `initDynamicConveyors()` renders all images in those folders automatically.
 
-2. Go to your repository on GitHub:
-   - Navigate to **Settings** > **Pages**
-   - Under **Build and deployment** > **Source**, select **Deploy from a branch**
-   - Select branch **`main`** and folder **`/ (root)`**
-   - Click **Save**
+---
 
-3. Your website will be live at:
-   `https://<your-username>.github.io/<your-repo-name>/`
+## 💻 Local Development & Verification
+
+Start the local static server:
+```bash
+node server.js
+```
+Then open `http://localhost:3000/` in your browser.
+
+Verify all asset paths and sync the manifest before deploying:
+```bash
+node scripts/sync-assets.js
+node scripts/check-assets.js
+```
+
+---
+
+## 🌐 Deployment
+
+- **GitHub Pages:** Push to `main` and enable **Settings > Pages > Deploy from a branch (`main` / `/ (root)`)**.
+- **Vercel:** Ready out of the box with `vercel.json` (`cleanUrls: true`, `trailingSlash: false`).

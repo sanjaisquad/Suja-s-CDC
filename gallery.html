@@ -14,8 +14,9 @@
     href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="css/tokens.css">
-  <link rel="stylesheet" href="css/styles.css">
-  <link rel="icon" type="image/jpeg" href="assets/logo.jpg">
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="icon" type="image/jpeg" href="assets/global/logo.jpg">
   <style>
     body,
     p,
@@ -44,7 +45,7 @@
     <div class="header__container">
       <a href="index.html" class="header__logo" aria-label="Suja's Child Development Centre Home">
         <div class="header__logo-badge">
-          <img src="assets/logo.jpg" alt="" width="44" height="44">
+          <img src="assets/global/logo.jpg" alt="" width="44" height="44">
         </div>
         <div class="header__logo-text">
           <span class="header__logo-name">Suja's</span>
@@ -77,7 +78,7 @@
     <div class="mobile-nav__header">
       <a href="index.html" class="header__logo" aria-label="Suja's Child Development Centre Home">
         <div class="header__logo-badge">
-          <img src="assets/logo.jpg" alt="" width="44" height="44">
+          <img src="assets/global/logo.jpg" alt="" width="44" height="44">
         </div>
         <div class="header__logo-text">
           <span class="header__logo-name">Suja's</span>
@@ -224,7 +225,8 @@
           <!-- Card 1: Sensory Integration -->
           <div class="gh-card gh-card--side gh-card--left">
             <div class="gh-card__media">
-              <img src="assets/hero-sensory.svg" alt="Sensory integration therapy setup" loading="eager" />
+              <img src="assets/pages/gallery/hero/gallery-hero-1.svg" alt="Sensory integration therapy setup"
+                width="800" height="600" loading="eager" />
               <div class="gh-card__overlay">
                 <span class="gh-card__tag gh-card__tag--blue">Sensory Gym</span>
                 <span class="gh-card__meta">Vestibular Swing &amp; Balance</span>
@@ -239,7 +241,8 @@
           <!-- Card 2: Centre Spotlight (Elevated Centerpiece) -->
           <div class="gh-card gh-card--center">
             <div class="gh-card__media">
-              <img src="assets/hero-care.svg" alt="Therapist guiding a child through developmental milestone play"
+              <img src="assets/pages/gallery/hero/gallery-hero-2.svg"
+                alt="Therapist guiding a child through developmental milestone play" width="800" height="600"
                 loading="eager" />
               <div class="gh-card__overlay">
                 <span class="gh-card__tag gh-card__tag--rose">Clinical Focus</span>
@@ -248,7 +251,7 @@
             </div>
             <div class="gh-card__caption gh-card__caption--spotlight">
               <div class="gh-card__avatar">
-                <img src="assets/logo.jpg" alt="Suja's Child Development Centre" />
+                <img src="assets/global/logo.jpg" alt="Suja's Child Development Centre" />
               </div>
               <div class="gh-card__text">
                 <strong>Empowering Every Milestone</strong>
@@ -261,7 +264,8 @@
           <!-- Card 3: Speech & Communication -->
           <div class="gh-card gh-card--side gh-card--right">
             <div class="gh-card__media">
-              <img src="assets/hero-speech.svg" alt="Speech and language therapy session" loading="eager" />
+              <img src="assets/pages/gallery/hero/gallery-hero-3.svg" alt="Speech and language therapy session"
+                width="800" height="600" loading="eager" />
               <div class="gh-card__overlay">
                 <span class="gh-card__tag gh-card__tag--lime">Speech Pods</span>
                 <span class="gh-card__meta">Expressive Language &amp; Clarity</span>
@@ -303,10 +307,10 @@
       </div>
       <div class="gallery-marquee">
         <div class="marquee-track marquee-track--left">
-          <div class="marquee-content">
+          <div class="marquee-content" data-asset-folder="assets/pages/gallery/stream-01">
             <!-- Item 1: Sensory -->
             <div class="marquee-item marquee-item--blue" data-category="sensory">
-              <img src="assets/hero-sensory.svg" alt="Vestibular Swing Practice" loading="lazy">
+              <img src="assets/pages/gallery/stream-01/gallery-01.svg" alt="Vestibular Swing Practice" loading="lazy">
               <div class="marquee-item__info">
                 <span class="marquee-item__pill">Sensory Gym</span>
                 <p class="marquee-item__text">Vestibular Swing &amp; Equilibrium</p>
@@ -314,7 +318,8 @@
             </div>
             <!-- Item 2: Care -->
             <div class="marquee-item" data-category="motor">
-              <img src="assets/hero-care.svg" alt="Fine Motor Dexterity Practice" loading="lazy">
+              <img src="assets/pages/gallery/stream-01/gallery-02.svg" alt="Fine Motor Dexterity Practice"
+                loading="lazy">
               <div class="marquee-item__info">
                 <span class="marquee-item__pill">Fine Motor</span>
                 <p class="marquee-item__text">Pegboards &amp; Pincer Grip Play</p>
@@ -322,7 +327,8 @@
             </div>
             <!-- Item 3: Speech -->
             <div class="marquee-item marquee-item--lime" data-category="speech">
-              <img src="assets/hero-speech.svg" alt="Phonological Clarity Training" loading="lazy">
+              <img src="assets/pages/gallery/stream-01/gallery-03.svg" alt="Phonological Clarity Training"
+                loading="lazy">
               <div class="marquee-item__info">
                 <span class="marquee-item__pill">Speech Pod</span>
                 <p class="marquee-item__text">Sound Modeling &amp; Articulation</p>
@@ -330,7 +336,7 @@
             </div>
             <!-- Item 4: Early Intervention -->
             <div class="marquee-item" data-category="early">
-              <img src="assets/therapy-ei.svg" alt="Early Infant Tracking" loading="lazy">
+              <img src="assets/pages/gallery/stream-01/gallery-04.svg" alt="Early Infant Tracking" loading="lazy">
               <div class="marquee-item__info">
                 <span class="marquee-item__pill">Early Intervention</span>
                 <p class="marquee-item__text">Visual Tracking &amp; Milestones</p>
@@ -338,7 +344,8 @@
             </div>
             <!-- Item 5: Occupational Therapy -->
             <div class="marquee-item marquee-item--blue" data-category="motor">
-              <img src="assets/therapy-ot.svg" alt="Postural Balance & Core Tone" loading="lazy">
+              <img src="assets/pages/gallery/stream-01/gallery-05.svg" alt="Postural Balance & Core Tone"
+                loading="lazy">
               <div class="marquee-item__info">
                 <span class="marquee-item__pill">OT Core</span>
                 <p class="marquee-item__text">Balance Beam &amp; Spatial Awareness</p>
@@ -346,7 +353,7 @@
             </div>
             <!-- Item 6: Special Education -->
             <div class="marquee-item" data-category="early">
-              <img src="assets/therapy-se.svg" alt="School Readiness" loading="lazy">
+              <img src="assets/pages/gallery/stream-01/gallery-06.svg" alt="School Readiness" loading="lazy">
               <div class="marquee-item__info">
                 <span class="marquee-item__pill">School Readiness</span>
                 <p class="marquee-item__text">Task Sequencing &amp; Circle Time</p>
@@ -355,42 +362,45 @@
 
             <!-- Loop Duplicates for Smooth Infinite Marquee -->
             <div class="marquee-item marquee-item--blue" data-category="sensory">
-              <img src="assets/hero-sensory.svg" alt="Vestibular Swing Practice" loading="lazy">
+              <img src="assets/pages/gallery/stream-01/gallery-01.svg" alt="Vestibular Swing Practice" loading="lazy">
               <div class="marquee-item__info">
                 <span class="marquee-item__pill">Sensory Gym</span>
                 <p class="marquee-item__text">Vestibular Swing &amp; Equilibrium</p>
               </div>
             </div>
             <div class="marquee-item" data-category="motor">
-              <img src="assets/hero-care.svg" alt="Fine Motor Dexterity Practice" loading="lazy">
+              <img src="assets/pages/gallery/stream-01/gallery-02.svg" alt="Fine Motor Dexterity Practice"
+                loading="lazy">
               <div class="marquee-item__info">
                 <span class="marquee-item__pill">Fine Motor</span>
                 <p class="marquee-item__text">Pegboards &amp; Pincer Grip Play</p>
               </div>
             </div>
             <div class="marquee-item marquee-item--lime" data-category="speech">
-              <img src="assets/hero-speech.svg" alt="Phonological Clarity Training" loading="lazy">
+              <img src="assets/pages/gallery/stream-01/gallery-03.svg" alt="Phonological Clarity Training"
+                loading="lazy">
               <div class="marquee-item__info">
                 <span class="marquee-item__pill">Speech Pod</span>
                 <p class="marquee-item__text">Sound Modeling &amp; Articulation</p>
               </div>
             </div>
             <div class="marquee-item" data-category="early">
-              <img src="assets/therapy-ei.svg" alt="Early Infant Tracking" loading="lazy">
+              <img src="assets/pages/gallery/stream-01/gallery-04.svg" alt="Early Infant Tracking" loading="lazy">
               <div class="marquee-item__info">
                 <span class="marquee-item__pill">Early Intervention</span>
                 <p class="marquee-item__text">Visual Tracking &amp; Milestones</p>
               </div>
             </div>
             <div class="marquee-item marquee-item--blue" data-category="motor">
-              <img src="assets/therapy-ot.svg" alt="Postural Balance & Core Tone" loading="lazy">
+              <img src="assets/pages/gallery/stream-01/gallery-05.svg" alt="Postural Balance & Core Tone"
+                loading="lazy">
               <div class="marquee-item__info">
                 <span class="marquee-item__pill">OT Core</span>
                 <p class="marquee-item__text">Balance Beam &amp; Spatial Awareness</p>
               </div>
             </div>
             <div class="marquee-item" data-category="early">
-              <img src="assets/therapy-se.svg" alt="School Readiness" loading="lazy">
+              <img src="assets/pages/gallery/stream-01/gallery-06.svg" alt="School Readiness" loading="lazy">
               <div class="marquee-item__info">
                 <span class="marquee-item__pill">School Readiness</span>
                 <p class="marquee-item__text">Task Sequencing &amp; Circle Time</p>
@@ -450,44 +460,48 @@
       </div>
       <div class="gallery-marquee">
         <div class="marquee-track marquee-track--right">
-          <div class="marquee-content">
+          <div class="marquee-content" data-asset-folder="assets/pages/gallery/stream-02">
             <div class="marquee-item" data-category="speech">
-              <img src="assets/therapy-speech.svg" alt="Expressive Language Stimulation" loading="lazy">
+              <img src="assets/pages/gallery/stream-02/gallery-01.svg" alt="Expressive Language Stimulation"
+                loading="lazy">
               <div class="marquee-item__info">
                 <span class="marquee-item__pill">Speech Pod</span>
                 <p class="marquee-item__text">Expressive Vocabulary &amp; Phonics</p>
               </div>
             </div>
             <div class="marquee-item marquee-item--lime" data-category="sensory">
-              <img src="assets/hero-sensory.svg" alt="Tactile Texture Wall" loading="lazy">
+              <img src="assets/pages/gallery/stream-02/gallery-02.svg" alt="Tactile Texture Wall" loading="lazy">
               <div class="marquee-item__info">
                 <span class="marquee-item__pill">Sensory Gym</span>
                 <p class="marquee-item__text">Tactile Exploration &amp; Desensitization</p>
               </div>
             </div>
             <div class="marquee-item" data-category="motor">
-              <img src="assets/hero-care.svg" alt="Postural Alignment & Seating" loading="lazy">
+              <img src="assets/pages/gallery/stream-02/gallery-03.svg" alt="Postural Alignment & Seating"
+                loading="lazy">
               <div class="marquee-item__info">
                 <span class="marquee-item__pill">Motor &amp; Play</span>
                 <p class="marquee-item__text">Core Tone &amp; Ergonomic Posture</p>
               </div>
             </div>
             <div class="marquee-item marquee-item--blue" data-category="speech">
-              <img src="assets/hero-speech.svg" alt="AAC & Picture Communication" loading="lazy">
+              <img src="assets/pages/gallery/stream-02/gallery-04.svg" alt="AAC & Picture Communication" loading="lazy">
               <div class="marquee-item__info">
                 <span class="marquee-item__pill">Communication</span>
                 <p class="marquee-item__text">PECS &amp; Visual Symbol Scheduling</p>
               </div>
             </div>
             <div class="marquee-item" data-category="early">
-              <img src="assets/therapy-ei.svg" alt="Joint Attention Developmental Games" loading="lazy">
+              <img src="assets/pages/gallery/stream-02/gallery-05.svg" alt="Joint Attention Developmental Games"
+                loading="lazy">
               <div class="marquee-item__info">
                 <span class="marquee-item__pill">Early Intervention</span>
                 <p class="marquee-item__text">Joint Attention &amp; Turn-Taking</p>
               </div>
             </div>
             <div class="marquee-item marquee-item--lime" data-category="motor">
-              <img src="assets/therapy-ot.svg" alt="Bilateral Coordination Exercise" loading="lazy">
+              <img src="assets/pages/gallery/stream-02/gallery-06.svg" alt="Bilateral Coordination Exercise"
+                loading="lazy">
               <div class="marquee-item__info">
                 <span class="marquee-item__pill">Motor &amp; Play</span>
                 <p class="marquee-item__text">Scissor Skills &amp; Hand-Eye Coordination</p>
@@ -496,42 +510,46 @@
 
             <!-- Loop Duplicates for Marquee -->
             <div class="marquee-item" data-category="speech">
-              <img src="assets/therapy-speech.svg" alt="Expressive Language Stimulation" loading="lazy">
+              <img src="assets/pages/gallery/stream-02/gallery-01.svg" alt="Expressive Language Stimulation"
+                loading="lazy">
               <div class="marquee-item__info">
                 <span class="marquee-item__pill">Speech Pod</span>
                 <p class="marquee-item__text">Expressive Vocabulary &amp; Phonics</p>
               </div>
             </div>
             <div class="marquee-item marquee-item--lime" data-category="sensory">
-              <img src="assets/hero-sensory.svg" alt="Tactile Texture Wall" loading="lazy">
+              <img src="assets/pages/gallery/stream-02/gallery-02.svg" alt="Tactile Texture Wall" loading="lazy">
               <div class="marquee-item__info">
                 <span class="marquee-item__pill">Sensory Gym</span>
                 <p class="marquee-item__text">Tactile Exploration &amp; Desensitization</p>
               </div>
             </div>
             <div class="marquee-item" data-category="motor">
-              <img src="assets/hero-care.svg" alt="Postural Alignment & Seating" loading="lazy">
+              <img src="assets/pages/gallery/stream-02/gallery-03.svg" alt="Postural Alignment & Seating"
+                loading="lazy">
               <div class="marquee-item__info">
                 <span class="marquee-item__pill">Motor &amp; Play</span>
                 <p class="marquee-item__text">Core Tone &amp; Ergonomic Posture</p>
               </div>
             </div>
             <div class="marquee-item marquee-item--blue" data-category="speech">
-              <img src="assets/hero-speech.svg" alt="AAC & Picture Communication" loading="lazy">
+              <img src="assets/pages/gallery/stream-02/gallery-04.svg" alt="AAC & Picture Communication" loading="lazy">
               <div class="marquee-item__info">
                 <span class="marquee-item__pill">Communication</span>
                 <p class="marquee-item__text">PECS &amp; Visual Symbol Scheduling</p>
               </div>
             </div>
             <div class="marquee-item" data-category="early">
-              <img src="assets/therapy-ei.svg" alt="Joint Attention Developmental Games" loading="lazy">
+              <img src="assets/pages/gallery/stream-02/gallery-05.svg" alt="Joint Attention Developmental Games"
+                loading="lazy">
               <div class="marquee-item__info">
                 <span class="marquee-item__pill">Early Intervention</span>
                 <p class="marquee-item__text">Joint Attention &amp; Turn-Taking</p>
               </div>
             </div>
             <div class="marquee-item marquee-item--lime" data-category="motor">
-              <img src="assets/therapy-ot.svg" alt="Bilateral Coordination Exercise" loading="lazy">
+              <img src="assets/pages/gallery/stream-02/gallery-06.svg" alt="Bilateral Coordination Exercise"
+                loading="lazy">
               <div class="marquee-item__info">
                 <span class="marquee-item__pill">Motor &amp; Play</span>
                 <p class="marquee-item__text">Scissor Skills &amp; Hand-Eye Coordination</p>
@@ -587,15 +605,15 @@
           </h2>
           <div class="gallery-stats__numbers">
             <div class="gallery-stat reveal">
-              <span class="gallery-stat__number">10+</span>
+              <span class="gallery-stat__number">4+</span>
               <span class="gallery-stat__label">Years of dedicated service</span>
             </div>
             <div class="gallery-stat reveal">
-              <span class="gallery-stat__number">500+</span>
+              <span class="gallery-stat__number">200+</span>
               <span class="gallery-stat__label">Children supported annually</span>
             </div>
             <div class="gallery-stat reveal">
-              <span class="gallery-stat__number">15+</span>
+              <span class="gallery-stat__number">7+</span>
               <span class="gallery-stat__label">Therapy specializations</span>
             </div>
           </div>
@@ -683,7 +701,7 @@
         <div class="footer__brand">
           <a href="index.html" class="footer__brand-link" aria-label="Suja's Child Development Centre Home">
             <div class="footer__logo-badge">
-              <img src="assets/logo.jpg" alt="Suja's Child Development Centre Logo" width="48" height="48">
+              <img src="assets/global/logo.jpg" alt="Suja's Child Development Centre Logo" width="48" height="48">
             </div>
             <div class="footer__brand-text">
               <span class="footer__brand-name">Suja's</span>

@@ -5,7 +5,10 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "node server.js"
+    "dev": "node server.js",
+    "sync:assets": "node scripts/sync-assets.js",
+    "check:assets": "node scripts/check-assets.js",
+    "build": "node scripts/sync-assets.js && node scripts/check-assets.js"
   },
   "keywords": [
     "child-development",

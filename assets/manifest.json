@@ -1,0 +1,79 @@
+{
+  "generatedAt": "2026-12-03T05:51:19.247Z",
+  "folders": {
+    "assets/global/illustrations": [
+      "hero-care.svg",
+      "hero-sensory.svg",
+      "hero-speech.svg",
+      "therapy-ei.svg",
+      "therapy-ot.svg",
+      "therapy-se.svg",
+      "therapy-speech.svg"
+    ],
+    "assets/global": [
+      "brochure-banner.jpg",
+      "google-logo.svg",
+      "logo-tagline.jpg",
+      "logo.jpg",
+      "logo.svg"
+    ],
+    "assets/pages/about/approach": [
+      "founder-portrait.jpg",
+      "founder-portrait.svg"
+    ],
+    "assets/pages/about/benefits": [],
+    "assets/pages/about/hero": [],
+    "assets/pages/about": [],
+    "assets/pages/contact/gallery": [
+      "gallery-01.svg",
+      "gallery-02.svg",
+      "gallery-03.svg"
+    ],
+    "assets/pages/contact": [],
+    "assets/pages/early-intervention/hero": [
+      "hero-main.svg"
+    ],
+    "assets/pages/early-intervention": [],
+    "assets/pages/gallery/hero": [
+      "gallery-hero-1.svg",
+      "gallery-hero-2.svg",
+      "gallery-hero-3.svg"
+    ],
+    "assets/pages/gallery/stream-01": [
+      "gallery-01.svg",
+      "gallery-02.svg",
+      "gallery-03.svg",
+      "gallery-04.svg",
+      "gallery-05.svg",
+      "gallery-06.svg"
+    ],
+    "assets/pages/gallery/stream-02": [
+      "gallery-01.svg",
+      "gallery-02.svg",
+      "gallery-03.svg",
+      "gallery-04.svg",
+      "gallery-05.svg",
+      "gallery-06.svg"
+    ],
+    "assets/pages/gallery/videos": [],
+    "assets/pages/gallery": [],
+    "assets/pages/home/hero": [],
+    "assets/pages/home/living-therapy": [
+      "card-feature-1.svg"
+    ],
+    "assets/pages/home/marquee": [
+      "marquee-01.svg",
+      "marquee-02.svg",
+      "marquee-03.svg",
+      "marquee-04.svg",
+      "marquee-05.svg",
+      "marquee-06.svg"
+    ],
+    "assets/pages/home/reviews": [],
+    "assets/pages/home/videos": [],
+    "assets/pages/home": [],
+    "assets/pages/services/hero": [],
+    "assets/pages/services/pillars": [],
+    "assets/pages/services": []
+  }
+}
